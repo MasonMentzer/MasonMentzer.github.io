@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="Tech Pro Parts Order — fast Coca-Cola equipment part lookup and ordering for field technicians.">
+  <title>Tech Pro Parts Order</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e41e2b'/%3E%3Cpath d='M17 18h30v9H37v24H27V27H17z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="fullscreen-image.css">
+  <link rel="stylesheet" href="compatibility.css">
+  <link rel="stylesheet" href="machine-catalog.css">
+  <link rel="stylesheet" href="ui-refresh.css">
+</head>
+<body>
+  <div class="coke-backdrop" aria-hidden="true">
+    <span class="coke-swoosh"></span><span class="coke-swoosh white"></span>
+    <span class="coke-bubble"></span><span class="coke-bubble"></span><span class="coke-bubble"></span><span class="coke-bubble"></span><span class="coke-bubble"></span><span class="coke-bubble"></span><span class="coke-bubble"></span><span class="coke-bubble"></span>
+  </div>
+  <header class="topbar">
+    <button class="brand" data-view="home" aria-label="Tech Pro home"><span class="brand-mark">TP</span><span><strong>Tech Pro</strong><small>Parts Order</small></span></button>
+    <div class="top-actions">
+      <button class="icon-button barcode-top-button" data-scan-part aria-label="Scan a part barcode" title="Scan barcode">▥</button>
+      <button class="icon-button" id="themeToggle" aria-label="Toggle light and dark mode">☾</button>
+      <button class="icon-button" data-view="settings" aria-label="Open appearance settings" title="Appearance settings">⚙</button>
+      <button class="order-pill" data-view="orders"><span>Order</span><b id="cartCount">0</b></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="homeView" class="view active">
+      <div class="hero">
+        <div class="hero-cola-ribbon" aria-hidden="true"><span></span></div>
+        <div class="hero-fizz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="eyebrow">FIELD PARTS ASSISTANT</span>
+        <h1>Find the right part.<br><em>Build the order.</em></h1>
+        <p>Search by name, Coke part number, legacy number, manufacturer number, or machine.</p>
+        <div class="hero-badges" aria-label="Catalog features"><span><b>73K+</b> catalog parts</span><span><b>Camera</b> barcode lookup</span><span><b>Visual</b> machine catalog</span></div>
+        <form class="hero-search" id="heroSearchForm">
+          <span>⌕</span><input id="heroSearch" autocomplete="off" placeholder="Try “9000 shelf bearing”"><button>Search</button>
+        </form>
+        <div class="catalog-status"><span class="live-dot"></span><span id="catalogSummary">Loading catalog details…</span></div>
+      </div>
+      <div class="quick-grid">
+        <button class="quick-card" data-quick="mccanns carb motor" data-art-query="mccanns carb motor"><span class="quick-icon">⚙</span><strong>Carb motor</strong><small>McCann's motor</small></button>
+        <button class="quick-card" data-quick="LEV paddle" data-art-query="LEV paddle"><span class="quick-icon">↕</span><strong>LEV paddle</strong><small>Lever assembly</small></button>
+        <button class="quick-card" data-quick="cherry switch" data-art-query="cherry switch"><span class="quick-icon">⌁</span><strong>Cherry switch</strong><small>Common switch</small></button>
+        <button class="quick-card" data-quick="9000 shelf bearing" data-art-query="9000 shelf bearing"><span class="quick-icon">▣</span><strong>Shelf bearing</strong><small>8000–9100</small></button>
+      </div>
+      <div class="section-heading"><div><span class="eyebrow">START HERE</span><h2>Technician tools</h2></div></div>
+      <div class="tool-grid">
+        <button class="tool-card" data-scan-part data-art-query="nozzle lev 3.0"><span>▥</span><div><strong>Scan a part barcode</strong><small>Use the camera to search material, legacy, or manufacturer numbers</small></div><b>Scan</b></button>
+        <button class="tool-card" data-view="search" data-art-query="carbonator water pump"><span>⌕</span><div><strong>Search all parts</strong><small>Catalog names, numbers and compatibility</small></div><b>Search</b></button>
+        <button class="tool-card" data-view="machines" data-art-query="9100 agitation board"><span>▦</span><div><strong>Parts diagrams</strong><small>Pick a machine and identify parts from a visual assembly map</small></div><b>Diagrams</b></button>
+        <button class="tool-card" data-view="favorites" data-art-query="LEV paddle"><span>☆</span><div><strong>Saved favorites</strong><small>Your frequently used service parts</small></div><b>View</b></button>
+        <button class="tool-card" data-view="orders" data-art-query="UFO nozzle"><span>✓</span><div><strong>Build a parts order</strong><small>Quantities, notes, preview and email</small></div><b>Build</b></button>
+      </div>
+    </section>
+
+    <section id="searchView" class="view">
+      <div class="page-head"><span class="eyebrow">CATALOG</span><h1>Search parts</h1><p>Coke and legacy numbers are always shown together.</p></div>
+      <div class="search-panel">
+        <label class="search-box"><span>⌕</span><input id="searchInput" autocomplete="off" placeholder="Part, legacy number, manufacturer or machine"><button id="clearSearch" aria-label="Clear search">×</button></label>
+        <div class="search-tools"><div class="filter-row"><button class="chip active" data-filter="all">All</button><button class="chip" data-filter="active">Active</button><button class="chip" data-filter="stock">Stock</button><button class="chip" data-filter="favorites">Favorites</button></div><button type="button" class="scan-search-button" data-scan-part><span>▥</span> Scan barcode</button></div>
+      </div>
+      <div id="searchState" class="empty-state"><span>⌕</span><h3>Search the complete parts catalog</h3><p>Try a familiar name such as “carb water pump,” a part number, or a machine like “9100.”</p></div>
+      <div id="searchResults" class="results-grid"></div>
+    </section>
+
+    <section id="machinesView" class="view">
+      <div class="page-head"><span class="eyebrow">VISUAL PARTS CATALOG</span><h1>Find parts by machine</h1><p>Choose your unit, then open a numbered parts diagram or browse the assembly list.</p></div>
+      <div id="machinePicker">
+      <label class="search-box compact"><span>⌕</span><input id="machineSearch" placeholder="Search machines"><button aria-label="Clear machine search" id="clearMachine">×</button></label>
+      <div id="commonMachines" class="catalog-shortcuts" aria-label="Common machines"></div>
+      <p id="machineCount" role="status"></p>
+      <div id="machineList" class="machine-grid"><div class="loading-card">Loading machines…</div></div>
+      <button id="moreMachines" class="secondary hidden">Show more machines</button>
+      <p class="catalog-note">Machines and sections listed in the parts catalog. If your unit is not listed, use Search parts with its model or part number.</p>
+      </div>
+      <div id="machineWorkspace" class="hidden">
+        <button id="backToMachines" class="secondary">‹ All machines</button>
+        <h2 id="selectedMachineTitle"></h2>
+        <p class="catalog-note">Choose an assembly below for a numbered visual diagram. Tap any callout for its material number, legacy number, pack size, photo, and order controls.</p>
+        <div class="catalog-controls">
+          <label>Machine section<select id="machineSection"><option value="">All sections</option></select></label>
+          <label>Issue, area, or part<input id="machinePartSearch" placeholder="Try water, agitation, nozzle, pump…"></label>
+          <label class="photo-filter"><input id="machinePhotosOnly" type="checkbox">Only parts with photos</label>
+          <button id="openCurrentDiagram" class="diagram-launch" type="button">Open section diagram</button>
+          <button id="resetMachineFilters" class="secondary">Reset filters</button>
+        </div>
+        <div id="machineSections" class="section-catalog-grid"></div>
+        <p id="machinePartsCount" role="status"></p>
+        <div id="machineParts" class="results-grid visual-parts-grid"></div>
+        <button id="moreMachineParts" class="secondary hidden">Show more parts</button>
+      </div>
+    </section>
+
+    <section id="favoritesView" class="view">
+      <div class="page-head"><span class="eyebrow">SAVED</span><h1>Favorites</h1><p>Keep your most-used parts close at hand.</p></div>
+      <div id="favoritesResults" class="results-grid"></div>
+    </section>
+
+    <section id="ordersView" class="view">
+      <div class="page-head order-head"><div><span class="eyebrow">PARTS ORDER</span><h1>Order builder</h1></div><button class="text-button danger" id="clearOrder">Clear order</button></div>
+      <div class="order-tabs"><button class="active" data-order-type="Regular Order">Regular Order</button><button data-order-type="National Order">National Order</button><button data-order-type="History">History</button></div>
+      <div id="orderWorkspace">
+        <div id="orderItems" class="order-items"></div>
+        <div id="orderFormWrap" class="order-form-card">
+          <div class="form-grid">
+            <label>Technician<input id="technicianName" placeholder="Your name"></label>
+            <label id="businessNameField" class="hidden">Business Name<input id="businessName" placeholder="Five Guys - West Des Moines"></label>
+            <label id="workOrderField" class="hidden">Work Order #<input id="workOrder" placeholder="Optional"></label>
+            <label>Send To<input id="recipientEmail" type="email" placeholder="parts@example.com"></label>
+            <label class="full">Order Notes<textarea id="orderNotes" rows="3" placeholder="Optional notes"></textarea></label>
+          </div>
+          <div class="order-summary"><span><b id="lineCount">0</b> line items</span><span><b id="quantityCount">0</b> total quantity</span></div>
+          <div class="form-actions order-actions"><button class="secondary" id="previewOrder">Preview order</button><button class="secondary share-order" id="shareOrder">Share order</button><a class="primary button-link" id="emailOrder" href="mailto:" role="button">Email order</a></div>
+          <p class="email-help">On iPhone, <b>Share order</b> opens the native share sheet. Use it if your in-app browser does not hand off directly to Mail.</p>
+        </div>
+      </div>
+      <div id="historyWorkspace" class="hidden"><div id="historyList"></div></div>
+    </section>
+
+    <section id="settingsView" class="view">
+      <div class="page-head"><span class="eyebrow">PREFERENCES</span><h1>Settings</h1><p>Saved on this device for faster orders.</p></div>
+      <div class="settings-card">
+        <label>Default technician name<input id="settingTechnician" placeholder="Your name"></label>
+        <label>Default order email<input id="settingEmail" type="email" placeholder="parts@example.com"></label>
+        <fieldset class="appearance-settings">
+          <legend>Accent color</legend>
+          <p>Choose the color used for buttons, highlights, and active tools.</p>
+          <div class="color-palette" role="group" aria-label="Accent color">
+            <button type="button" class="color-swatch" data-accent="coke" aria-label="Coke red"><span></span><b>Coke</b></button>
+            <button type="button" class="color-swatch" data-accent="blue" aria-label="Electric blue"><span></span><b>Blue</b></button>
+            <button type="button" class="color-swatch" data-accent="lime" aria-label="Service lime"><span></span><b>Lime</b></button>
+            <button type="button" class="color-swatch" data-accent="orange" aria-label="Safety orange"><span></span><b>Orange</b></button>
+            <button type="button" class="color-swatch" data-accent="purple" aria-label="Tech purple"><span></span><b>Purple</b></button>
+          </div>
+        </fieldset>
+        <label class="toggle-row"><span><strong>Dark mode</strong><small>Use the field-friendly dark theme</small></span><input id="settingDark" type="checkbox"></label>
+        <label class="toggle-row"><span><strong>Vibrant color</strong><small>Add stronger glows and colorful card highlights</small></span><input id="settingVivid" type="checkbox"></label>
+        <button class="primary" id="saveSettings">Save settings</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="active" data-view="home"><span>⌂</span><small>Home</small></button>
+    <button data-view="search"><span>⌕</span><small>Search</small></button>
+    <button data-view="machines"><span>▦</span><small>Machines</small></button>
+    <button data-view="favorites"><span>☆</span><small>Favorites</small></button>
+    <button data-view="settings"><span>⚙</span><small>Settings</small></button>
+  </nav>
+
+  <dialog id="partDialog" class="part-dialog"><div id="partDetail"></div></dialog>
+  <dialog id="scanDialog" class="part-dialog scanner-dialog" aria-labelledby="scannerTitle">
+    <div class="modal-head"><div><span class="eyebrow">PART LOOKUP</span><h2 id="scannerTitle">Scan barcode</h2></div><button data-close-dialog="scanDialog" aria-label="Close barcode scanner">×</button></div>
+    <div class="scanner-body">
+      <div class="scanner-frame"><video id="barcodeVideo" playsinline muted aria-label="Barcode camera preview"></video><span class="scanner-guide" aria-hidden="true"></span></div>
+      <p id="barcodeStatus" class="scanner-status" role="status" aria-live="polite">Starting the rear camera…</p>
+      <div class="scanner-actions">
+        <button type="button" class="primary" id="restartBarcodeCamera">Start camera</button>
+        <label class="secondary scanner-photo">Take or choose a photo<input id="barcodePhoto" type="file" accept="image/*" capture="environment"></label>
+      </div>
+      <div class="scanner-divider"><span>or enter the number</span></div>
+      <form id="manualBarcodeForm" class="manual-barcode-form"><input id="manualBarcode" inputmode="text" autocomplete="off" placeholder="Material, legacy, or manufacturer number" aria-label="Part number"><button class="primary">Search</button></form>
+    </div>
+  </dialog>
+  <dialog id="imageDialog" class="image-dialog" aria-label="Full-screen part image">
+    <button id="closeImageDialog" class="image-dialog-close" aria-label="Close full-screen image">×</button>
+    <div class="image-dialog-content">
+      <img id="fullScreenPartImage" alt="">
+      <div id="fullScreenPartTitle" class="image-dialog-title"></div>
+    </div>
+  </dialog>
+  <dialog id="diagramDialog" class="diagram-dialog" aria-labelledby="diagramTitle">
+    <div class="diagram-shell">
+      <header class="diagram-header">
+        <div><span class="eyebrow">COKE PARTS ASSEMBLY MAP</span><h2 id="diagramTitle">Parts diagram</h2><p id="diagramSubtitle"></p></div>
+        <button id="closeDiagram" class="diagram-close" aria-label="Close parts diagram">×</button>
+      </header>
+      <div class="diagram-tools">
+        <label><span>Assembly</span><select id="diagramSection"></select></label>
+        <label class="diagram-search"><span>Find on this diagram</span><input id="diagramSearch" placeholder="Name, material, or legacy number"></label>
+        <span id="diagramCount" class="diagram-count" role="status"></span>
+      </div>
+      <div class="diagram-layout">
+        <section class="exploded-board" aria-label="Visual parts diagram">
+          <div class="board-watermark" aria-hidden="true"><b>TECH PRO</b><span>ASSEMBLY DIAGRAM</span></div>
+          <div id="diagramCanvas" class="diagram-canvas"></div>
+        </section>
+        <aside class="diagram-legend"><div class="legend-head"><strong>Numbered parts</strong><small>Tap a row for full details</small></div><div id="diagramLegend"></div></aside>
+      </div>
+      <p class="diagram-note">Diagram generated from the machine and assembly relationships in the Coke Parts catalog. Confirm the exact model and revision before ordering.</p>
+    </div>
+  </dialog>
+  <dialog id="previewDialog" class="preview-dialog"><div class="modal-head"><div><span class="eyebrow">ORDER PREVIEW</span><h2>Ready to send</h2></div><button data-close-dialog="previewDialog">×</button></div><pre id="previewText"></pre><div class="modal-actions"><button class="secondary" id="copyPreview">Copy</button><button class="secondary share-order" id="sharePreview">Share</button><a class="primary button-link" id="emailPreview" href="mailto:" role="button">Open email</a></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="vendor/zxing-browser.min.js"></script>
+  <script src="machine-catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
